@@ -326,6 +326,105 @@
     }
   },
   {
+    "slug": "consult-report",
+    "type": "engineering",
+    "featured": false,
+    "media": [
+      {
+        "src": "/08_Consult_Report.webp",
+        "kind": "browser",
+        "width": 1600,
+        "height": 900,
+        "caption": {
+          "en": "Sign-in",
+          "zh": "登入頁"
+        }
+      },
+      {
+        "src": "/08_Consult_Report_mobile.webp",
+        "kind": "phone",
+        "width": 390,
+        "height": 844,
+        "caption": {
+          "en": "Finished proposal",
+          "zh": "完成的建議書"
+        }
+      }
+    ],
+    "figure": "terrain",
+    "link": null,
+    "en": {
+      "title": "Consulting Transformation Report | AI Business Analysis for Consultants",
+      "summary": "A consultant's tool that analyses a company from its MOEA diagnosis report and turns it into a digital-transformation proposal ready for the client. I built both the frontend and the backend.",
+      "category": null,
+      "problem": "After diagnosing a company, consultants of the MOEA Industrial Competitiveness Advisory programme still had to turn a long diagnosis report into a transformation proposal by hand — reading its tables, retyping the figures, then writing and laying out slides and a document — and the numbers easily drifted from the source.",
+      "outcome": "Built the Next.js 16 frontend and the FastAPI backend. The backend reads the report's tables with PyMuPDF instead of an LLM, so a 38-page report parses in one to three seconds, and the consultant checks every field before anything is written. A vLLM-served model then writes the proposal one chapter at a time, streamed to the page over SSE; the prompts keep company facts to the parsed data, flag advice the data doesn't mention as worth evaluating, and hand earlier chapters' key points forward so later ones stay consistent. A failed chapter resumes where it stopped, and the result exports to PPTX, DOCX or PDF. The browser only talks to a same-origin proxy that turns an httpOnly cookie into a Bearer token. Next up: RAG over consulting knowledge and an AI customer-service assistant.",
+      "highlights": [
+        "Frontend + backend",
+        "Table parsing without an LLM",
+        "Chapter-by-chapter streaming",
+        "PPTX / DOCX / PDF export",
+        "3D sign-in scene",
+        "RAG & chatbot next"
+      ],
+      "tech": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Zod",
+        "Tailwind CSS",
+        "Three.js",
+        "Vitest",
+        "FastAPI",
+        "Python",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "PyMuPDF",
+        "vLLM",
+        "LibreOffice",
+        "pytest",
+        "Docker",
+        "Kubernetes"
+      ]
+    },
+    "zh": {
+      "title": "顧問轉型報告｜AI 企業分析工具",
+      "summary": "顧問上傳企業的經濟部診斷輔導報告書，由 AI 分析企業現況，產出可直接交給客戶的數位轉型建議書；前端與後端都由我開發。",
+      "category": null,
+      "problem": "產業競爭力輔導團的顧問完成企業診斷後，還得把厚厚一份診斷輔導報告書人工改寫成轉型建議書：逐一讀表格、重抄數字，再寫成簡報與文件排版，耗時之外，數字也容易和原始報告對不上。",
+      "outcome": "前端以 Next.js 16、後端以 FastAPI 開發。後端用 PyMuPDF 依框線找出報告書的表格、依欄位名稱取值，不靠 LLM，38 頁報告 1～3 秒解析完成，並讓顧問逐欄確認後才開始撰寫。接著以 vLLM 部署的模型逐章撰寫建議書，透過 SSE 即時串流到頁面；提示詞規定公司現況與數字只能取自解析資料，資料沒提到的做法標示為「建議評估」，並把前面章節的重點交給後面的章節，讓推動順序與數字前後一致。某一章失敗可從該章繼續，完成後可匯出 PPTX、DOCX 或 PDF。瀏覽器只呼叫同源代理，由它把 httpOnly cookie 轉成 Bearer token 送到後端。下一步會串接 RAG 顧問知識庫與 AI 智能客服。",
+      "highlights": [
+        "前後端開發",
+        "不靠 LLM 的表格解析",
+        "逐章串流撰寫",
+        "PPTX／DOCX／PDF 匯出",
+        "3D 登入場景",
+        "即將串接 RAG 與智能客服"
+      ],
+      "tech": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "TanStack Query",
+        "Zod",
+        "Tailwind CSS",
+        "Three.js",
+        "Vitest",
+        "FastAPI",
+        "Python",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "PyMuPDF",
+        "vLLM",
+        "LibreOffice",
+        "pytest",
+        "Docker",
+        "Kubernetes"
+      ]
+    }
+  },
+  {
     "slug": "digital-chatroom",
     "type": "engineering",
     "featured": false,

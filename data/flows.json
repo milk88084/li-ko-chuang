@@ -124,6 +124,33 @@
       { "from": "sources", "to": "newsletter", "label": { "en": "daily digest", "zh": "每日彙整" } }
     ]
   },
+  "consult-report": {
+    "legend": { "en": "AI step", "zh": "AI 參與的步驟" },
+    "lanes": [
+      { "en": "1. Consultant", "zh": "1. 顧問" },
+      null,
+      { "en": "2. Backend", "zh": "2. 後端" }
+    ],
+    "nodes": [
+      { "id": "login", "at": [0, 0], "icon": "log-in", "label": { "en": "Sign in", "zh": "登入" }, "note": { "en": "AI Research account", "zh": "共用快研究帳號" }, "detail": { "en": "Consultants sign in with the same account they use for AI Research. The token lives only in an httpOnly cookie, never in the page's JavaScript.", "zh": "顧問用快研究的同一組帳號登入；token 只存在 httpOnly cookie，頁面的 JavaScript 拿不到。" }, "tags": ["Next.js 16", "React 19"] },
+      { "id": "upload", "at": [0, 1], "icon": "upload", "label": { "en": "Upload the report", "zh": "上傳報告書" }, "note": { "en": "MOEA diagnosis report\nPDF or Word", "zh": "經濟部診斷輔導報告書\nPDF／Word" }, "detail": { "en": "Upload the company's diagnosis report one file at a time. The backend extracts its text in the background — older .doc, .ppt and .xls files are converted with LibreOffice first — while the page checks back every two seconds.", "zh": "一次上傳一個檔案，後端在背景擷取文字與頁數，舊版 .doc、.ppt、.xls 先以 LibreOffice 轉檔；解析期間頁面每 2 秒確認一次進度。" }, "tags": ["TanStack Query", "LibreOffice"] },
+      { "id": "proxy", "at": [1, 2], "icon": "shield-check", "label": { "en": "Same-origin proxy", "zh": "同源代理" }, "note": { "en": "cookie → Bearer", "zh": "cookie 轉 Bearer" }, "detail": { "en": "The browser only calls /api/consult/*. The Next.js route rejects cross-site writes, turns the cookie into a Bearer token and streams the backend's response back unchanged.", "zh": "瀏覽器只呼叫 /api/consult/*；Next.js route 擋下跨站的寫入請求，把 cookie 轉成 Bearer token 轉送到後端，回應原樣串流回頁面。" }, "tags": ["Route Handlers", "Zod"] },
+      { "id": "parse", "at": [2, 3], "icon": "scan-line", "label": { "en": "Read the tables", "zh": "解析表格" }, "note": { "en": "No LLM needed\n38 pages in 1–3 s", "zh": "不需要 LLM\n38 頁 1～3 秒" }, "detail": { "en": "The report has a fixed layout, so PyMuPDF finds its tables by their ruled lines and reads each field by its label — no LLM, so a 38-page report parses in one to three seconds. Contact names, phone numbers and emails are left out.", "zh": "報告書格式固定，以 PyMuPDF 依框線找出表格、依欄位名稱取值，不需要 LLM，38 頁約 1～3 秒完成；聯絡人姓名、電話與電子郵件不擷取。" }, "tags": ["FastAPI", "PyMuPDF"] },
+      { "id": "review", "at": [0, 4], "icon": "pen-line", "label": { "en": "Check & set up", "zh": "確認與設定" }, "note": { "en": "Fix fields, pick audience\nand length", "zh": "修正欄位・選對象與篇幅" }, "detail": { "en": "The consultant checks the parsed company profile, pain points and goals and corrects anything wrong, then picks the audience, length and any extra instructions. Edits are saved automatically, one at a time and in order.", "zh": "顧問檢查解析出的公司基本資料、痛點與目標並修正，再選擇報告對象、篇幅與補充指示；修改自動儲存，依序逐筆送出。" } },
+      { "id": "generate", "at": [2, 5], "icon": "sparkles", "label": { "en": "Write by chapter", "zh": "逐章撰寫" }, "note": { "en": "vLLM, nine chapters", "zh": "vLLM・共 9 章" }, "detail": { "en": "A vLLM-served model writes one chapter per call. Company facts and figures come only from the parsed data, advice the data doesn't mention is flagged as worth evaluating, and each chapter receives the key points of the ones before it so the plan and numbers stay consistent. A failed chapter keeps the finished ones and resumes from there.", "zh": "以 vLLM 部署的模型每章呼叫一次。公司現況與數字只取自解析資料，資料沒提到的做法標示為「建議評估」；後面的章節會收到前面章節的重點，讓推動順序與數字一致。某一章失敗時保留已完成章節，可從該章繼續。" }, "tags": ["vLLM", "FastAPI"], "accent": true },
+      { "id": "preview", "at": [0, 6], "icon": "app-window", "label": { "en": "Live preview", "zh": "即時預覽" }, "note": { "en": "Streamed over SSE", "zh": "SSE 即時串流" }, "detail": { "en": "Each chapter streams into the slide and document previews over SSE as it is written. If the connection drops, the page fetches the report first and then reconnects, so nothing is lost.", "zh": "每一章一邊撰寫一邊以 SSE 串流到簡報與文件預覽；連線中斷時先取回報告目前內容再重新連線，不會漏掉段落。" }, "tags": ["SSE"] },
+      { "id": "export", "at": [2, 6], "icon": "download", "label": { "en": "Export", "zh": "匯出" }, "note": { "en": "PPTX · DOCX · PDF", "zh": "PPTX・DOCX・PDF" }, "detail": { "en": "PPTX and DOCX are built in code with a designed blue theme, and the PDF is converted from the DOCX by LibreOffice. Files are cached until a chapter is rewritten.", "zh": "PPTX 與 DOCX 由程式產生並套用藍色設計主題，PDF 由 DOCX 經 LibreOffice 轉出；檔案會快取，任何章節重新生成後才重做。" }, "tags": ["python-pptx", "python-docx", "LibreOffice"] }
+    ],
+    "edges": [
+      { "from": "login", "to": "upload" },
+      { "from": "upload", "to": "proxy", "label": { "en": "files", "zh": "檔案" } },
+      { "from": "proxy", "to": "parse", "label": { "en": "Bearer", "zh": "Bearer" } },
+      { "from": "parse", "to": "review", "label": { "en": "parsed fields", "zh": "解析欄位" } },
+      { "from": "review", "to": "generate", "label": { "en": "settings", "zh": "報告設定" } },
+      { "from": "generate", "to": "preview", "label": { "en": "chapter.delta", "zh": "chapter.delta" } },
+      { "from": "generate", "to": "export" }
+    ]
+  },
   "digital-chatroom": {
     "legend": { "en": "AI step", "zh": "AI 參與的步驟" },
     "lanes": [
