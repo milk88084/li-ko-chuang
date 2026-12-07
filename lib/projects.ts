@@ -1,12 +1,12 @@
 import projectData from "@/data/projects.json";
 import type { Locale } from "@/lib/locale";
 
-// Every piece of work on the site — engineering products, UI/UX design, AI
-// applications and marketing campaigns alike — lives in data/projects.json as
-// one list, so the homepage, /work, /work/[slug], the sitemap and the
-// structured data all read the same slugs and cannot disagree about what exists.
+// Every piece of work on the site — engineering products, UI/UX design and
+// marketing campaigns alike — lives in data/projects.json as one list, so the
+// homepage, /work, /work/[slug], the sitemap and the structured data all read
+// the same slugs and cannot disagree about what exists.
 
-export const PROJECT_TYPES = ["engineering", "design", "ai", "marketing"] as const;
+export const PROJECT_TYPES = ["engineering", "design", "marketing"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 /** The Hairline figures a project card can show (see components/canvas/FigureFrame). */
@@ -70,8 +70,8 @@ export interface Project {
    */
   figure: ProjectFigureName | null;
   /**
-   * Everything shown on the project page, lead piece first. Empty for work
-   * with nothing to screenshot (AI workflows); the page shows its figure.
+   * Everything shown on the project page, lead piece first. Empty only for
+   * work with nothing to screenshot; the page then shows its figure.
    */
   media: ProjectMedia[];
   link: string | null;
