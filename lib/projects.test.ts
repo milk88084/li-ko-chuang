@@ -54,9 +54,7 @@ describe("project data", () => {
   it("lists media that exists, at its real size, lead piece first", () => {
     const kinds = ["mockup", "browser", "phone", "icon", "photo"];
     for (const project of getProjects("en")) {
-      // Only AI work may go without media; its page shows the figure instead.
-      if (project.type !== "ai") expect(project.media.length).toBeGreaterThan(0);
-      if (project.media.length === 0) continue;
+      expect(project.media.length).toBeGreaterThan(0);
       expect(["mockup", "browser", "photo"]).toContain(project.media[0].kind);
       for (const m of project.media) {
         expect(kinds).toContain(m.kind);
@@ -137,7 +135,7 @@ describe("isProjectType", () => {
   it("accepts only the known types", () => {
     expect(isProjectType("engineering")).toBe(true);
     expect(isProjectType("design")).toBe(true);
-    expect(isProjectType("ai")).toBe(true);
+    expect(isProjectType("ai")).toBe(false);
     expect(isProjectType("marketing")).toBe(true);
     expect(isProjectType("creator")).toBe(false);
     expect(isProjectType(null)).toBe(false);

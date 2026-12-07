@@ -102,7 +102,7 @@ export function ProjectPage({
               locale={locale}
             />
           ) : (
-            // Nothing to screenshot (an AI workflow): the card's figure, large.
+            // Nothing to screenshot: the card's figure, large.
             <ProjectCover
               project={project}
               className="reveal aspect-[4/3] rounded-[10px] md:aspect-[21/9]"

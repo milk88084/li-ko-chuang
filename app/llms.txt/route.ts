@@ -53,10 +53,6 @@ ${projectLines("engineering")}
 
 ${projectLines("design")}
 
-## AI applications
-
-${projectLines("ai")}
-
 ## Marketing projects
 
 ${projectLines("marketing")}

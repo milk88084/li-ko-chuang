@@ -239,63 +239,6 @@
       { "from": "voice", "to": "chat" }
     ]
   },
-  "nursing-payroll": {
-    "legend": { "en": "AI step", "zh": "AI 參與的步驟" },
-    "lanes": [
-      { "en": "1. Accountant", "zh": "1. 會計" },
-      null,
-      { "en": "2. Reports", "zh": "2. 產出報表" }
-    ],
-    "nodes": [
-      { "id": "scan", "at": [0, 0], "icon": "scan-line", "label": { "en": "Scan timesheets", "zh": "掃描工作表" }, "note": { "en": "Handwritten PDFs", "zh": "手寫表單 PDF" }, "detail": { "en": "Each month the accountant scans the carers' handwritten timesheets to PDF.", "zh": "會計每月把照顧服務員的手寫工作表掃描成 PDF。" } },
-      { "id": "start", "at": [0, 1], "icon": "mouse-pointer-click", "label": { "en": "Double-click to start", "zh": "點兩下批次檔" }, "detail": { "en": "The accountant doesn't code — a double-click on a batch file starts everything.", "zh": "會計不會寫程式，只要點兩下批次檔就開始。" } },
-      { "id": "claude", "at": [1, 2], "icon": "bot", "label": { "en": "Claude reads forms", "zh": "Claude 讀表單" }, "note": { "en": "Following a custom skill", "zh": "依自訂 skill 流程" }, "detail": { "en": "Claude reads the scans step by step, following a custom skill.", "zh": "Claude 依自訂 skill 的步驟，逐份讀取掃描檔。" }, "tags": ["Claude Code", "Agent Skills"], "accent": true },
-      { "id": "json", "at": [1, 3], "icon": "file-json", "label": { "en": "One JSON\nper caregiver", "zh": "每位看護員\n一份 JSON" }, "detail": { "en": "Each carer becomes one structured JSON file for the calculation engine.", "zh": "每位看護員整理成一份結構化 JSON，交給計費引擎。" } },
-      { "id": "ids", "at": [2, 3], "icon": "id-card", "label": { "en": "ID lookup", "zh": "身分證對照" }, "note": { "en": "Fixes misread names", "zh": "更正讀錯的姓名" }, "detail": { "en": "An ID-number lookup corrects names the AI misread.", "zh": "以身分證對照表更正 AI 讀錯的姓名。" } },
-      { "id": "engine", "at": [1, 4], "icon": "calculator", "label": { "en": "Billing engine", "zh": "計費引擎" }, "note": { "en": "Days, shifts, amounts", "zh": "日／班／節與金額" }, "detail": { "en": "A Python engine splits shifts by the billing rules into days, shifts and sessions with amounts. Checked against September's hand-made report: 78 rows, every cell matching.", "zh": "Python 計費引擎依規則切時段，算出日／班／節與金額；以 115 年 9 月人工報表驗算，78 筆逐格一致。" }, "tags": ["Python"] },
-      { "id": "confirm", "at": [0, 5], "icon": "clipboard-check", "label": { "en": "To-confirm list", "zh": "待確認清單" }, "note": { "en": "Answered in Chinese", "zh": "用中文回答 Claude" }, "detail": { "en": "What the rules can't settle goes on a to-confirm list; the accountant just answers Claude in Chinese.", "zh": "規則判斷不了的地方列成待確認清單，會計用中文回答 Claude 的問題即可。" } },
-      { "id": "excel", "at": [2, 5], "icon": "file-spreadsheet", "label": { "en": "Excel report", "zh": "Excel 報表" }, "note": { "en": "Last month's layout", "zh": "沿用上個月格式" }, "detail": { "en": "Excel COM copies last month's layout to produce the new month's report.", "zh": "以 Excel COM 複製上個月的格式，產出新月份報表。" }, "tags": ["openpyxl", "pywin32", "Excel COM"] },
-      { "id": "print", "at": [2, 6], "icon": "printer", "label": { "en": "Preview & print", "zh": "預覽與列印" }, "detail": { "en": "A preview PDF to check, then print.", "zh": "產出預覽 PDF，確認後列印。" } }
-    ],
-    "edges": [
-      { "from": "scan", "to": "start" },
-      { "from": "start", "to": "claude" },
-      { "from": "claude", "to": "json" },
-      { "from": "json", "to": "engine" },
-      { "from": "ids", "to": "engine" },
-      { "from": "engine", "to": "confirm" },
-      { "from": "engine", "to": "excel", "label": { "en": "Excel COM", "zh": "Excel COM" } },
-      { "from": "confirm", "to": "print", "label": { "en": "approved", "zh": "確認後" }, "dashed": true },
-      { "from": "excel", "to": "print" }
-    ]
-  },
-  "podcast-tool": {
-    "legend": { "en": "AI step", "zh": "AI 參與的步驟" },
-    "lanes": [
-      { "en": "1. On this computer — free, nothing uploaded", "zh": "1. 本機處理（免費、音檔不上傳）" },
-      null,
-      { "en": "2. Claude", "zh": "2. Claude" }
-    ],
-    "nodes": [
-      { "id": "audio", "at": [0, 0], "icon": "file-audio", "label": { "en": "Drop in an episode", "zh": "丟入音檔" }, "note": { "en": "Up to 60 min", "zh": "60 分鐘內" }, "detail": { "en": "Drop in an episode of up to 60 minutes. Everything runs locally — the audio never leaves the computer.", "zh": "丟入一集 60 分鐘內的音檔，全程在本機處理，音檔不上傳。" } },
-      { "id": "asr", "at": [0, 1], "icon": "audio-waveform", "label": { "en": "Speech recognition", "zh": "語音辨識" }, "note": { "en": "FFmpeg + faster-whisper", "zh": "FFmpeg＋faster-whisper" }, "detail": { "en": "FFmpeg prepares the audio, then faster-whisper transcribes it.", "zh": "以 FFmpeg 前處理，再用 faster-whisper 做語音辨識。" }, "tags": ["FFmpeg", "faster-whisper"], "accent": true },
-      { "id": "speakers", "at": [0, 2], "icon": "users", "label": { "en": "Who's speaking", "zh": "講者分離" }, "note": { "en": "pyannote", "zh": "pyannote" }, "detail": { "en": "pyannote works out who is speaking, so the transcript is labelled by speaker.", "zh": "以 pyannote 分辨誰在說話，逐字稿標好講者。" }, "tags": ["pyannote"], "accent": true },
-      { "id": "zh", "at": [0, 3], "icon": "languages", "label": { "en": "Traditional Chinese", "zh": "簡轉繁與校正" }, "note": { "en": "OpenCC + glossary", "zh": "OpenCC＋自訂詞庫" }, "detail": { "en": "OpenCC converts to Traditional Chinese, and a custom glossary fixes the show's recurring names and terms.", "zh": "以 OpenCC 簡轉繁，再用自訂詞庫校正節目常用的專有名詞。" }, "tags": ["OpenCC"] },
-      { "id": "srt", "at": [0, 4], "icon": "subtitles", "label": { "en": "Subtitles & transcript", "zh": "字幕與逐字稿" }, "note": { "en": ".srt, speakers labelled", "zh": ".srt・標好講者" }, "detail": { "en": "Out come an .srt subtitle file and a speaker-labelled transcript.", "zh": "產出 .srt 字幕與標好講者的逐字稿。" } },
-      { "id": "copy", "at": [2, 5], "icon": "sparkles", "label": { "en": "Claude writes copy", "zh": "Claude 寫文案" }, "note": { "en": "To the show's own rules", "zh": "依節目規範 skill" }, "detail": { "en": "Only the text goes to Claude, which writes the title, description, chapters and quotes to the show's style guide skill. A side-by-side with a local Qwen model settled on Claude.", "zh": "只把文字交給 Claude，依自訂 skill 寫成的節目規範撰寫標題、描述、章節與金句；曾與本機 Qwen 並排比較，最後統一用 Claude。" }, "tags": ["Claude Code"], "accent": true },
-      { "id": "check", "at": [1, 6], "icon": "shield-check", "label": { "en": "Automatic checks", "zh": "自動檢查" }, "note": { "en": "Times, quotes, numbers\nmust match the transcript", "zh": "章節時間・金句・數字\n都要對得上逐字稿" }, "detail": { "en": "Chapter times, quotes and numbers are checked against the transcript; only a clean pass is output.", "zh": "自動檢查章節時間、金句與數字都對得上逐字稿，全部通過才輸出。" }, "tags": ["pytest"] },
-      { "id": "upload", "at": [0, 6], "icon": "send", "label": { "en": "Publish", "zh": "上架" }, "detail": { "en": "Subtitles, transcript and copy in hand, the episode goes live.", "zh": "字幕、逐字稿與文案齊全，上架節目。" } }
-    ],
-    "edges": [
-      { "from": "audio", "to": "asr" },
-      { "from": "asr", "to": "speakers" },
-      { "from": "speakers", "to": "zh" },
-      { "from": "zh", "to": "srt" },
-      { "from": "srt", "to": "copy", "label": { "en": "text only", "zh": "只傳文字" } },
-      { "from": "copy", "to": "check" },
-      { "from": "srt", "to": "upload" }
-    ]
-  },
   "little-daily-site": {
     "legend": { "en": "AI step", "zh": "AI 參與的步驟" },
     "lanes": [
@@ -326,37 +269,6 @@
       { "from": "claude", "to": "hooks" },
       { "from": "hooks", "to": "deploy" },
       { "from": "deploy", "to": "llms" }
-    ]
-  },
-  "claude-skills-workflow": {
-    "legend": { "en": "Claude leads the step", "zh": "Claude 主導的步驟" },
-    "lanes": [
-      { "en": "1. Plan", "zh": "1. 規劃" },
-      null,
-      { "en": "2. Build", "zh": "2. 實作" },
-      null,
-      { "en": "3. Guard & ship", "zh": "3. 把關與交付" }
-    ],
-    "nodes": [
-      { "id": "spec", "at": [0, 0], "icon": "pen-line", "label": { "en": "Spec interview", "zh": "規格訪談" }, "note": { "en": "/planning:spec\nrequirement → spec", "zh": "/planning:spec\n需求 → 規格文件" }, "detail": { "en": "/planning:spec interviews for requirements and turns them into a spec.", "zh": "以 /planning:spec 訪談需求，整理成規格文件。" } },
-      { "id": "autopilot", "at": [0, 1], "icon": "sparkles", "label": { "en": "Self-completing spec", "zh": "規格自動補完" }, "note": { "en": "spec-autopilot decides\nevery open question", "zh": "spec-autopilot\n自行決定待定問題" }, "detail": { "en": "spec-autopilot makes the AI check its own spec for gaps and settle every open question before handing it over.", "zh": "spec-autopilot 讓 AI 交出規格前先自我檢查缺漏，並自行決定所有待定問題。" }, "tags": ["Agent Skills"], "accent": true },
-      { "id": "review", "at": [0, 2], "icon": "clipboard-check", "label": { "en": "Staff-engineer review", "zh": "Staff 工程師審查" }, "note": { "en": "PASS / WARN / FAIL,\nthen apply-review", "zh": "PASS／WARN／FAIL\n再 apply-review 修正" }, "detail": { "en": "/planning:review reviews the plan as a staff engineer would — PASS, WARN or FAIL — and /planning:apply-review folds in the fixes.", "zh": "/planning:review 以 Staff 工程師的角度審查，給出 PASS／WARN／FAIL，再用 /planning:apply-review 修正，定案計畫。" }, "accent": true },
-      { "id": "branch", "at": [2, 3], "icon": "git-branch", "label": { "en": "Branch from main", "zh": "從 main 開分支" }, "note": { "en": "/git:branch", "zh": "/git:branch" }, "detail": { "en": "/git:branch starts a new branch from main.", "zh": "以 /git:branch 從 main 開新分支。" } },
-      { "id": "tdd", "at": [2, 4], "icon": "flask-conical", "label": { "en": "Test-first build", "zh": "TDD 實作" }, "note": { "en": "Failing test first,\nthen the code", "zh": "先寫失敗測試\n再寫程式" }, "detail": { "en": "Write a failing test first, then the code that passes it.", "zh": "先寫失敗的測試，再寫讓它通過的程式。" }, "tags": ["Jest", "Vitest"], "accent": true },
-      { "id": "rules", "at": [4, 2], "icon": "book-open", "label": { "en": "Standards & skills", "zh": "規範與 skills" }, "note": { "en": "OWASP, design system, API", "zh": "OWASP・設計系統・API" }, "detail": { "en": "OWASP, the design system and API conventions written as skills, so the AI works to the same standard every time.", "zh": "把 OWASP、設計系統與 API 規範寫成 skills，AI 每次都照同一套標準。" }, "tags": ["Agent Skills"] },
-      { "id": "hooks", "at": [4, 3], "icon": "shield-check", "label": { "en": "Hooks on every edit", "zh": "Hooks 即時把關" }, "note": { "en": "Secrets, commit format,\nPR branch", "zh": "敏感檔・commit 格式\nPR 分支" }, "detail": { "en": "Hooks check every write, blocking sensitive files, badly formatted commits and PRs from the wrong branch.", "zh": "每次寫檔都由 hooks 檢查，擋下敏感檔、不合格式的 commit 與從錯誤分支開的 PR。" }, "tags": ["Claude Code Hooks"] },
-      { "id": "verify", "at": [4, 5], "icon": "list-checks", "label": { "en": "Stop-hook check", "zh": "Stop hook 驗證" }, "note": { "en": "Lint, types, tests\nbefore \"done\"", "zh": "lint・型別・測試\n通過才算完成" }, "detail": { "en": "A Stop hook runs lint, type checks and tests; Claude may only call it done when all pass.", "zh": "Stop hook 跑完 lint、型別檢查與測試，全部通過 Claude 才能宣告完成。" } },
-      { "id": "pr", "at": [4, 6], "icon": "git-pull-request", "label": { "en": "PR + AI review", "zh": "PR＋AI 審查" }, "note": { "en": "/create-pr → develop,\nClaude Code Review + CI", "zh": "/create-pr → develop\nClaude Code Review＋CI" }, "detail": { "en": "/create-pr opens a PR to develop, where Claude Code Review checks it in CI.", "zh": "以 /create-pr 開 PR 到 develop，在 CI 由 Claude Code Review 審查。" }, "tags": ["GitHub Actions"], "accent": true }
-    ],
-    "edges": [
-      { "from": "spec", "to": "autopilot" },
-      { "from": "autopilot", "to": "review" },
-      { "from": "review", "to": "branch", "label": { "en": "approved plan", "zh": "定案計畫" } },
-      { "from": "branch", "to": "tdd" },
-      { "from": "rules", "to": "hooks" },
-      { "from": "hooks", "to": "tdd", "label": { "en": "blocks", "zh": "擋下違規" } },
-      { "from": "tdd", "to": "verify" },
-      { "from": "verify", "to": "pr" }
     ]
   }
 }
